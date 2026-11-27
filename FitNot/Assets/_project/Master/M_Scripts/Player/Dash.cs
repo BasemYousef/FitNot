@@ -65,7 +65,7 @@ namespace Youssef
             startPosition.y = 0f;
             Vector3 dashDirection =  new Vector3(dashForward.position.x, 0f, dashForward.position.z) - startPosition;
             dashDirection.y = 0f;
-            Vector3 targetPosition = startPosition + dashDirection * dashDistance;
+            Vector3 targetPosition = startPosition + dashDirection * dashDistance; // 27-11-2026 this should be changed to fix dashing into walls bug, we need to consider walls not just the dash distance
             targetPosition.y = 0f;
 
             float timer = 0f;

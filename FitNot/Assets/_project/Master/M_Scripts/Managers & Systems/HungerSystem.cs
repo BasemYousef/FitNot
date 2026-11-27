@@ -45,7 +45,7 @@ namespace Youssef
                 AudioManager.Instance.Play2DSfx("hunger");
                 isHalfEmpty = false;
             }
-            if (currentHungerLevel <= 0f)
+            if (currentHungerLevel <= 0f) // 27-11-2026 this was the reason the hunger meter was going crazy, this needs to be change to Mathf.Epsilon instead of 0f
             {
                 isStarving = true;
 
