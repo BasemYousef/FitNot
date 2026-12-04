@@ -39,7 +39,11 @@ namespace InfinityCode.UltimateEditorEnhancer.UnityTypes
 
             customTypes = new List<Type>();
 
-            IEnumerable types = getCustomEditorToolsForTypeMethod.Invoke(null, new object[] { type }) as IEnumerable;
+            // Unity 6.6 added a toolOwner parameter (null throws); SceneView is the owner of the scene tools UEE cycles through
+            object[] args = getCustomEditorToolsForTypeMethod.GetParameters().Length > 1
+                ? new object[] { type, typeof(UnityEditor.SceneView) }
+                : new object[] { type };
+            IEnumerable types = getCustomEditorToolsForTypeMethod.Invoke(null, args) as IEnumerable;
             if (types == null) return customTypes;
 
             foreach (object t in types)
