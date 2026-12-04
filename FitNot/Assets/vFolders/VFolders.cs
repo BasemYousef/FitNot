@@ -105,7 +105,8 @@ namespace VFolders
                     if (treeItem != null) return;
                     if (isFavorite || isFavoritesRoot) return;
 
-                    var instanceId = (int)typeof(AssetDatabase).InvokeMethod("GetMainAssetOrInProgressProxyInstanceID", guid.ToPath());
+                    // the InstanceID variant throws NotImplementedException on Unity 6.6
+                    var instanceId = ((EntityId)typeof(AssetDatabase).InvokeMethod("GetMainAssetOrInProgressProxyEntityId", guid.ToPath())).ToIntId();
 
                     treeItem = tree.treeViewController.InvokeIdMethod("FindItem", instanceId); // FindItem(EntityId) on 6.3+
 
