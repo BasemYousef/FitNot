@@ -11,9 +11,11 @@ using UnityEngine;
     public List<Renderer> objectRenderers;
     public Material ditherMaterial;
     private List<Material> originalMaterials;
-    GameObject player = GameManager.Instance.GetPlayerRef();
+    GameObject player;
     void Start()
     {
+        // field initializers run before GameManager's Awake registers Instance
+        player = GameManager.Instance.GetPlayerRef();
 
         originalMaterials = new List<Material>();
 

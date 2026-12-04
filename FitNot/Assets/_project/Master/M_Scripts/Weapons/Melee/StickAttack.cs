@@ -86,7 +86,6 @@ namespace AyaOmar
                 player.SetBool("Melee", false);
 
             }
-            StartCoroutine(ResetAttackCoolDown());
 
         }
 

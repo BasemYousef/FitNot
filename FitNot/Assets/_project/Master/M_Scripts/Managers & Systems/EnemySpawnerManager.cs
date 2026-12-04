@@ -13,7 +13,6 @@ public class EnemySpawnerManager : MonoBehaviour
     [SerializeField] private float playerRadius = 15f;
     [SerializeField] private int maxEnemyCount = 15;
     [SerializeField] private LayerMask enemyLayer;
-    [SerializeField] private float healthMultiplier = 1.1f;
     [SerializeField] private EnemyData[] enemyDataArray;
     [SerializeField] private GameObject spawnEffect;
     #endregion
@@ -21,14 +20,12 @@ public class EnemySpawnerManager : MonoBehaviour
     #region Private Variables
     private List<GameObject> activeEnemies = new List<GameObject>();
     private int currentWave = 0;
-    private int currentDay = 0;
     private float previousHealthMultiplier = 1f;
     #endregion
 
     private void Start()
     {
-        currentDay = DayTracker.Instance.Day;
-        previousHealthMultiplier = healthMultiplier;
+        previousHealthMultiplier = GetHealthMultiplier();
 
         StartCoroutine(SpawnEnemies());
     }
@@ -40,7 +37,7 @@ public class EnemySpawnerManager : MonoBehaviour
         {
             currentWave++;
 
-            int enemyCount = (currentDay * spawnerManager.enemyIncreasePerWave);
+            int enemyCount = DayTracker.Instance.Day * spawnerManager.enemyIncreasePerWave;
 
             for (int i = 0; i < enemyCount; i++)
             {
@@ -71,19 +68,20 @@ public class EnemySpawnerManager : MonoBehaviour
     
     private void Update()
     {
-        int currentDay = DayTracker.Instance.Day;
+        // new spawns get the multiplier in SpawnEnemies; this rescales enemies already alive when it steps up every 10 days
+        float multiplier = GetHealthMultiplier();
+        if (Mathf.Approximately(multiplier, previousHealthMultiplier)) return;
 
-        if (currentDay % 10 == 0 && currentDay > 0 && healthMultiplier != previousHealthMultiplier)
+        float ratio = multiplier / previousHealthMultiplier;
+        previousHealthMultiplier = multiplier;
+
+        foreach (HealthManager enemy in FindObjectsByType<HealthManager>(FindObjectsInactive.Exclude))
         {
-            healthMultiplier = GetHealthMultiplier();
-            previousHealthMultiplier = healthMultiplier;
-
-          
-            foreach (GameObject enemy in activeEnemies)
-            {
-                HealthManager enemyHealthManager = enemy.GetComponent<HealthManager>();
-               
-            }
+            if (enemy.isPlayer || enemy.isDead) continue;
+            float health = enemy.health * ratio; // keep damage taken, SetMaxHealth refills to full
+            enemy.SetMaxHealth(enemy.startingHealth * ratio);
+            enemy.health = health;
+            if (enemy.healthBar != null) enemy.healthBar.value = health;
         }
     }
 
