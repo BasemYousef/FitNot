@@ -208,25 +208,22 @@ public class DialogueManager : MonoBehaviour
             default:
                 // Reached the end of the dialogue
                 
-                managersPrefabs[0].SetActive(false);
-                managersPrefabs[1].SetActive(true);
-                managersPrefabs[2].SetActive(true);
-                managersPrefabs[3].SetActive(true);
-                managersPrefabs[4].SetActive(true);
-                managersPrefabs[5].SetActive(true);   
+                StartGame();
                 textDisplay.text = "";
                 break;
         }
        
     }
-    public void SkipTutorial()
+    // Hides the tutorial canvas (index 0) and switches on the game managers (the rest).
+    private void StartGame()
     {
         managersPrefabs[0].SetActive(false);
-        managersPrefabs[1].SetActive(true);
-        managersPrefabs[2].SetActive(true);
-        managersPrefabs[3].SetActive(true);
-        managersPrefabs[4].SetActive(true);
-        managersPrefabs[5].SetActive(true);
+        for (int i = 1; i < managersPrefabs.Length; i++) managersPrefabs[i].SetActive(true);
+    }
+
+    public void SkipTutorial()
+    {
+        StartGame();
         tutorialSkipped = true;
         textDisplay.text = "";
     }
