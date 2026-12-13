@@ -40,7 +40,7 @@ namespace AyaOmar
         // OnStateUpdate is called on each Update frame between OnStateEnter and OnStateExit callbacks
         override public void OnStateUpdate(Animator animator, AnimatorStateInfo stateInfo, int layerIndex)
         {
-            agent.SetDestination(player.position);
+            if (agent.isOnNavMesh) agent.SetDestination(player.position); // tutorial enemies sit off the NavMesh
             spitterRef = animator.GetComponent<SpitterMummy>();
             float distance = Vector3.Distance(player.position, animator.transform.position);
             if (distance > enemy.chaseRange)
@@ -53,7 +53,7 @@ namespace AyaOmar
         // OnStateExit is called when a transition ends and the state machine finishes evaluating this state
         override public void OnStateExit(Animator animator, AnimatorStateInfo stateInfo, int layerIndex)
         {
-            agent.SetDestination(animator.transform.position);
+            if (agent.isOnNavMesh) agent.SetDestination(animator.transform.position);
             // Stop the attack coroutine when leaving the chase state
             
         }

@@ -32,7 +32,7 @@ namespace AyaOmar
             {
                 wayPoints.Add(t);
             }
-            agent.SetDestination(wayPoints[Random.Range(0, wayPoints.Count)].position);
+            if (agent.isOnNavMesh) agent.SetDestination(wayPoints[Random.Range(0, wayPoints.Count)].position);
 
             indexLayer = animator.GetLayerIndex("Injured");
             
@@ -41,7 +41,7 @@ namespace AyaOmar
         // OnStateUpdate is called on each Update frame between OnStateEnter and OnStateExit callbacks
         override public void OnStateUpdate(Animator animator, AnimatorStateInfo stateInfo, int layerIndex)
         {
-            if (agent.remainingDistance <= agent.stoppingDistance)
+            if (agent.isOnNavMesh && agent.remainingDistance <= agent.stoppingDistance)
             {
                 agent.SetDestination(wayPoints[Random.Range(0, wayPoints.Count)].position);
 
@@ -66,7 +66,7 @@ namespace AyaOmar
         // OnStateExit is called when a transition ends and the state machine finishes evaluating this state
         override public void OnStateExit(Animator animator, AnimatorStateInfo stateInfo, int layerIndex)
         {
-            agent.SetDestination(agent.transform.position);
+            if (agent.isOnNavMesh) agent.SetDestination(agent.transform.position);
         }
 
         // OnStateMove is called right after Animator.OnAnimatorMove()
