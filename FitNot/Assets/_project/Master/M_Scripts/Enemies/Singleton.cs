@@ -19,9 +19,11 @@ namespace AyaOmar
             {
                 Instance = this as T;
             }
-            else
+            else if (Instance != this)
             {
-                //Destroy(gameObject);
+                // remove only the extra component: the GameObject can hold other managers (InventoryManager has two)
+                Debug.LogWarning($"Duplicate {typeof(T).Name} on '{name}'; keeping the one on '{Instance.name}'.", this);
+                Destroy(this);
             }
         }
     }
