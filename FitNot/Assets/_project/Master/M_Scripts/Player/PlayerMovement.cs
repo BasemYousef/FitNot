@@ -60,7 +60,9 @@ namespace Youssef
 
         private void Move()
         {
-            _rb.MovePosition(transform.position + transform.forward * _movementInput.normalized.magnitude * _speed * Time.deltaTime);
+            // velocity (not MovePosition) so physics stops the body at walls instead of teleporting it into thin colliders
+            Vector3 velocity = transform.forward * _movementInput.normalized.magnitude * _speed;
+            _rb.linearVelocity = new Vector3(velocity.x, _rb.linearVelocity.y, velocity.z);
             if (_movementInput != Vector3.zero)
             {
                 anim.SetBool(AnimParams.Move, true);
