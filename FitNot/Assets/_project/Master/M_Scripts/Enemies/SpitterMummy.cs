@@ -27,7 +27,7 @@ namespace AyaOmar
         }
         public void Attack()
         {
-            animator.SetBool("isAttacking", true);
+            animator.SetBool(AnimParams.IsAttacking, true);
         }
         public void SpitRampUpSFX()
         {
@@ -43,13 +43,15 @@ namespace AyaOmar
             spit.GetComponent<Rigidbody>().linearVelocity = direction.normalized * spitVelocity;
             Destroy(spitEffect, 1.5f);
         }
+        private HealthManager healthManager;
         private void Update()
         {
             DropItem();
         }
         private void DropItem()
         {
-            isDie = gameObject.GetComponent<HealthManager>().isDead;
+            if (healthManager == null) healthManager = GetComponent<HealthManager>();
+            isDie = healthManager.isDead;
             Vector3 itemPos = transform.position;
             itemPos.y = transform.position.y + 1;
             if (isDie && stopInstantiate)

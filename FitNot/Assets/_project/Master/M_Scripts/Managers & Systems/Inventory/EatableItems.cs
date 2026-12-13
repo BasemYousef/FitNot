@@ -97,7 +97,6 @@ namespace AyaOmar
                 }
                 
             }
-            Debug.Log(slotIndex + " sloooooooooooooooooooooot index");
         }
     }
 }

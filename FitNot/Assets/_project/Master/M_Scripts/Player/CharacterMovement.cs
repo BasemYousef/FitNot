@@ -61,7 +61,7 @@ public class CharacterMovement : MonoBehaviour, ICharacterMovement
         if (!isDodging)
             HandleInput();
 
-        if (!anim.GetBool("Move"))
+        if (!anim.GetBool(AnimParams.Move))
         {
             Ray ray = cam.ScreenPointToRay(Mouse.current.position.ReadValue());
 
@@ -85,13 +85,13 @@ public class CharacterMovement : MonoBehaviour, ICharacterMovement
 
         if (movementValue == 1)
         {
-            anim.SetBool("Move", true);
+            anim.SetBool(AnimParams.Move, true);
             HandleClickIndicator();
             HandleDash(dashValue);
         }
         else
         {
-            anim.SetBool("Move", false);
+            anim.SetBool(AnimParams.Move, false);
             if (isButtonPressed)
             {
                 StartCoroutine(DestroyClickIndicators(2f));
@@ -162,7 +162,7 @@ public class CharacterMovement : MonoBehaviour, ICharacterMovement
     {
         isDodging = true;
         dashVFX.Play();
-        anim.SetTrigger("Dash");
+        anim.SetTrigger(AnimParams.Dash);
         Vector3 startPosition = transform.position;
         Vector3 dashDirection = agent.velocity.normalized;
         Vector3 targetPosition = startPosition + dashDirection * dashDistance;

@@ -22,10 +22,9 @@ public class BombExplosion : MonoBehaviour
 
     private void StartCountdown()
     {
-        Debug.Log("Bomb has been activated.");
         GameObject cloneBombFuse = Instantiate(bombFuse, bombfuseTransform.position, bombfuseTransform.rotation);
         AudioManager.Instance.PlaySpatialSfx("fuse sizzle", transform.position);
-        Invoke("Explode", countdownSeconds);
+        Invoke(nameof(Explode), countdownSeconds);
         Destroy(cloneBombFuse, countdownSeconds);
 
     }
@@ -36,7 +35,6 @@ public class BombExplosion : MonoBehaviour
         if (!isExploded)
         {
             isExploded = true;
-            Debug.Log("Have A Nice Explosion.");
 
             // Instantiate explosion particle effect
             Instantiate(explosionPrefab, explosion.position, transform.rotation);
@@ -56,7 +54,6 @@ public class BombExplosion : MonoBehaviour
             }
             foreach (GameObject obj in otherObjs)
             {
-                Debug.Log("explosion.............."+obj.name);
                 obj.GetComponent<HealthManager>().TakeDamage(100);
             }
 
@@ -66,19 +63,17 @@ public class BombExplosion : MonoBehaviour
     }
     private void OnTriggerEnter(Collider other)
     {
-        if (other.CompareTag("SpitterMummy") || other.CompareTag("MeleeMummy"))
+        if (other.CompareTag(Tags.SpitterMummy) || other.CompareTag(Tags.MeleeMummy))
         {
             otherObjs.Add(other.gameObject);
-            Debug.Log("other are added.............." + other.name);
 
         }
     }
     private void OnTriggerExit(Collider other)
     {
-        if (other.CompareTag("SpitterMummy") || other.CompareTag("MeleeMummy"))
+        if (other.CompareTag(Tags.SpitterMummy) || other.CompareTag(Tags.MeleeMummy))
         {
              otherObjs.Remove(other.gameObject);
-             Debug.Log("other are removed.............." + other.name);
 
         }
     }

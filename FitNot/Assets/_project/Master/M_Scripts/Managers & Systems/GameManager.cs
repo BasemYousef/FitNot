@@ -72,7 +72,7 @@ namespace AyaOmar
         public GameObject GetRangedMummySpitPosRef()
         {
             GameObject spitPos;
-            spitPos = GameObject.FindWithTag("SpitPos");
+            spitPos = GameObject.FindWithTag(Tags.SpitPos);
 
             return spitPos;
         }
@@ -110,7 +110,7 @@ namespace AyaOmar
             if (RefList[0] == null)
             {
                 Time.timeScale = 0;
-                SceneManager.LoadScene(2);
+                SceneManager.LoadScene(SceneIndex.GameOver);
             }
         }
     }

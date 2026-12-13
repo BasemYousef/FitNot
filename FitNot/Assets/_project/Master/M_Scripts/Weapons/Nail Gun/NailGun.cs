@@ -57,7 +57,7 @@ namespace Youssef
                
                 fireTimer = 0f;
                 currentDurAbility--;
-                animator.SetBool("Ranged", true);
+                animator.SetBool(AnimParams.Ranged, true);
                 GameObject newProjectile = Instantiate(projectilePrefab, projectileSpawnPoint.position, projectileSpawnPoint.rotation);
                 GameObject newmuzzleFlashVFX = Instantiate(muzzleFlashVFX, projectileSpawnPoint);
                 AudioManager.Instance.Play2DSfx("nail gun shot", 0.1f);
@@ -72,7 +72,7 @@ namespace Youssef
             }
             else
             {
-                animator.SetBool("Ranged", false);
+                animator.SetBool(AnimParams.Ranged, false);
             }
             StartCoroutine(disableStick());
             
@@ -82,7 +82,7 @@ namespace Youssef
             yield return new WaitForSeconds(1);
             if (currentDurAbility == 0)
             {
-                animator.SetBool("Ranged", false);
+                animator.SetBool(AnimParams.Ranged, false);
                 isOutOfAmmo = true;
                 gameObject.SetActive(false);
                 animator.runtimeAnimatorController = GameManager.Instance.GetMeleePlayerAnimator();

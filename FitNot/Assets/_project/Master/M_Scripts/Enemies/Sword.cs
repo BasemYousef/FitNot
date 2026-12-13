@@ -13,7 +13,7 @@ namespace AyaOmar
         [SerializeField] private Transform bloodVFXTransform;
         private void OnTriggerEnter(Collider other)
         {
-            if (other.CompareTag("Player"))
+            if (other.CompareTag(Tags.Player))
             {
                 Vector3 bloodpos = other.transform.position;
                 bloodpos.y = bloodpos.y + 1f;

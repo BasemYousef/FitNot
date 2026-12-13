@@ -20,9 +20,8 @@ public class LootBox : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        if (other.CompareTag("Weapon") && !isTriggered)
+        if (other.CompareTag(Tags.Weapon) && !isTriggered)
         {
-            Debug.Log("Hit");
 
             if (lootBoxSpawner != null)
             {

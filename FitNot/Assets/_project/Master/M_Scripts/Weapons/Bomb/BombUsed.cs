@@ -52,13 +52,13 @@ namespace AyaOmar
             InventoryUIManager.Instance.ShowMinusTxt(null);
             Transform childTransform = inventory.slots[slotIndex].transform.GetChild(0);
             GameObject childObject = childTransform.gameObject;
-            player.SetTrigger("Bomb");
+            player.SetTrigger(AnimParams.Bomb);
             Destroy(childObject);
         }
         public void Use()
         {
             InventoryUIManager.Instance.ShowMinusTxt(null);
-            player.SetTrigger("Bomb");
+            player.SetTrigger(AnimParams.Bomb);
             Destroy(gameObject);
         }
         

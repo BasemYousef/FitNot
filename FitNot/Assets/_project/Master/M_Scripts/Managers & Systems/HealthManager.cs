@@ -28,7 +28,6 @@ namespace Youssef
                 }
 
             }
-            Debug.Log("health manager start");
         }
         public bool IsDead()
         {
@@ -39,7 +38,6 @@ namespace Youssef
             health -= damage;
             health = Mathf.Max(health, 0);
             if (healthBar != null) { UpdateHealthLevel(health); }
-            print("Health :" + health);
             if (health == 0)
             {
                 Die();
@@ -52,7 +50,7 @@ namespace Youssef
             if (isDead) return;
 
             Animator animator = GetComponent<Animator>();
-            animator.SetTrigger("die"); // using trigger for the death animation
+            animator.SetTrigger(AnimParams.Die); // using trigger for the death animation
             isDead = true;
             GameObject deathVFX = Instantiate(deathEffect,transform.position + Vector3.up *0.45f,deathEffect.transform.rotation);
             Destroy(deathVFX, 1.5f);
@@ -66,7 +64,6 @@ namespace Youssef
         {
             health = Mathf.Clamp(health + healingAmount, 0, startingHealth);
             UpdateHealthLevel(health);
-            print(health);
         }
         public void UpdateHealthLevel(float newHealthLevel)
         {
@@ -79,7 +76,6 @@ namespace Youssef
         {
             startingHealth = maxHealth;
             health = maxHealth;
-            Debug.Log(maxHealth);
             if (healthBar != null)
             {
                 healthBar.maxValue = maxHealth;

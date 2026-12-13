@@ -23,13 +23,15 @@ namespace AyaOmar
         {
             animator.SetBool(ATTACK_PARAM, true);
         }
+        private HealthManager healthManager;
         private void Update()
         {
             DropItem();
         }
         private void DropItem()
         {
-            isDie = gameObject.GetComponent<HealthManager>().isDead;
+            if (healthManager == null) healthManager = GetComponent<HealthManager>();
+            isDie = healthManager.isDead;
             Vector3 itemPos = transform.position;
             itemPos.y = transform.position.y + 1;
             if (isDie && stopInstantiate)

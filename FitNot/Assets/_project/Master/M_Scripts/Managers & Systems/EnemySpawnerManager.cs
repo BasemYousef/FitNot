@@ -59,7 +59,6 @@ public class EnemySpawnerManager : MonoBehaviour
                 activeEnemies.Add(spawnedEnemy);
                 yield return new WaitForSeconds(3f);
                 Destroy(spawnedEffect);
-                Debug.Log(spawnedEnemy.name);
             }
             activeEnemies.Clear();
             yield return new WaitForSeconds(spawnerManager.waveCooldown);

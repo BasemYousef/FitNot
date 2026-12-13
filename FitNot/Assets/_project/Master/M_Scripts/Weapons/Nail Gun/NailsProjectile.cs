@@ -17,7 +17,7 @@ namespace Youssef
         }
         private void OnTriggerEnter(Collider other)
         {
-            if (other.gameObject.tag == "MeleeMummy" || other.gameObject.tag == "SpitterMummy")
+            if (other.gameObject.tag == Tags.MeleeMummy || other.gameObject.tag == Tags.SpitterMummy)
             {
                 GameObject cloneEnemyImpactVFX = Instantiate(enemyImpactVFX, gameObject.transform.position, gameObject.transform.rotation); //vfx
                 other.gameObject.GetComponent<HealthManager>().TakeDamage(weaponStats.damage);

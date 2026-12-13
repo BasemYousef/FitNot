@@ -74,7 +74,7 @@ namespace AyaOmar
                 //StartAttack();
                 if (canAttack)
                 {
-                    player.SetBool("Melee", true);
+                    player.SetBool(AnimParams.Melee, true);
                     SnapToAim();
                     canAttack = false;
                     StartCoroutine(ResetAttackCoolDown());
@@ -83,7 +83,7 @@ namespace AyaOmar
             else
             {
                 //StopAttack();
-                player.SetBool("Melee", false);
+                player.SetBool(AnimParams.Melee, false);
 
             }
 
@@ -103,10 +103,8 @@ namespace AyaOmar
 
         private void OnTriggerEnter(Collider other)
         {
-            Debug.Log("1" + isAttacking + other.gameObject.tag);
-            if (other.gameObject.CompareTag("MeleeMummy") || other.gameObject.CompareTag("SpitterMummy"))// && isAttacking)
+            if (other.gameObject.CompareTag(Tags.MeleeMummy) || other.gameObject.CompareTag(Tags.SpitterMummy))// && isAttacking)
             {
-                Debug.Log("2" + isAttacking);
                 if (currentDurAbility >= 0)
                 {
                     currentDurAbility--;
@@ -114,7 +112,7 @@ namespace AyaOmar
                 }
                
                 animator = other.gameObject.GetComponent<Animator>();
-                animator.SetTrigger("Hit");
+                animator.SetTrigger(AnimParams.Hit);
                 other.gameObject.GetComponent<HealthManager>().TakeDamage(meleeStats.damage);
                 GameObject clonehitVFX = Instantiate(hitEffectVFX, hitTarget.position, Quaternion.identity);
                 AudioManager.Instance.Play2DPingPongSfx("melee hit", 0.1f);
@@ -122,18 +120,17 @@ namespace AyaOmar
                 Mathf.Clamp(currentDurAbility, 0, meleeStats.durability);
                 
                 
-                Debug.Log("doability/      " + currentDurAbility);
                 player.transform.LookAt(other.gameObject.transform);
                 StartCoroutine(disableStick());
             }
-            if (other.gameObject.CompareTag("LootBox")) Destroy(other.gameObject);
+            if (other.gameObject.CompareTag(Tags.LootBox)) Destroy(other.gameObject);
         }
         IEnumerator disableStick()
         {
             yield return new WaitForSeconds(1);
             if (currentDurAbility == 0)
             {
-                player.SetBool("Melee", false);
+                player.SetBool(AnimParams.Melee, false);
                 gameObject.SetActive(false);
                 animator.runtimeAnimatorController = GameManager.Instance.GetMeleePlayerAnimator();
                 currentDurAbility = meleeStats.durability;

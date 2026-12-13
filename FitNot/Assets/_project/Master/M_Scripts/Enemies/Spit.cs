@@ -16,7 +16,7 @@ namespace AyaOmar
         }
         //private void OnTriggerStay(Collider other)
         //{
-        //    if (other.CompareTag("Player"))
+        //    if (other.CompareTag(Tags.Player))
         //    {
         //        other.GetComponent<HealthManager>().TakeDamage(spitterMummy.damageValue);
         //        Destroy(gameObject, .5f);
@@ -24,7 +24,7 @@ namespace AyaOmar
         //}
         private void OnTriggerEnter(Collider other)
         {
-            if (other.CompareTag("Player"))
+            if (other.CompareTag(Tags.Player))
             {
                 other.GetComponent<HealthManager>().TakeDamage(spitterMummy.damageValue);
                 Destroy(gameObject);

@@ -63,11 +63,11 @@ namespace Youssef
             _rb.MovePosition(transform.position + transform.forward * _movementInput.normalized.magnitude * _speed * Time.deltaTime);
             if (_movementInput != Vector3.zero)
             {
-                anim.SetBool("Move", true);
+                anim.SetBool(AnimParams.Move, true);
             }
             else
             {
-                anim.SetBool("Move", false);
+                anim.SetBool(AnimParams.Move, false);
             }
         }
     }

@@ -27,7 +27,7 @@ namespace AyaOmar
         }
         private void OnTriggerEnter(Collider other)
         {
-            if (other.CompareTag("Player"))
+            if (other.CompareTag(Tags.Player))
             {
                 //Inventory inventory = other.GetComponent<Inventory>();
                 for (int i = 0; i < inventory.slots.Length; i++)
@@ -40,7 +40,6 @@ namespace AyaOmar
                         inventory.isFull[i] = true;
                         inventory.itemType[i] = this.gameObject.tag;
                         
-                        Debug.Log(inventory.itemType[i]);
                         break;
                     }
                     

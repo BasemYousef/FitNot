@@ -48,12 +48,12 @@ namespace AyaOmar
         {
             
             isOpen = !isOpen;
-            inventoryAnimator.SetBool("isOpen", isOpen);
+            inventoryAnimator.SetBool(AnimParams.IsOpen, isOpen);
             //inventory.SetActive(isOpen);
         }
         public void CloseInventory()
         {
-            inventoryAnimator.SetBool("isOpen", false);
+            inventoryAnimator.SetBool(AnimParams.IsOpen, false);
             isOpen = false;
         }
     }

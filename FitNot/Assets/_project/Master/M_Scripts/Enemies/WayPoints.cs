@@ -14,7 +14,7 @@ namespace AyaOmar
         private void Awake()
         {
             base.RegisterSingleton();
-            wayPointsParent = GameObject.FindGameObjectWithTag("WayPoints").transform;
+            wayPointsParent = GameObject.FindGameObjectWithTag(Tags.WayPoints).transform;
         }
         private void Start()
         {

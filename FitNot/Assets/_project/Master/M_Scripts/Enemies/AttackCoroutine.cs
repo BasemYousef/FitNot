@@ -46,14 +46,12 @@ namespace AyaOmar
                // Debug.Log("distance"+ distance + " enemy range" + enemy.attackRange);
                 if (distance < enemy.attackRange)
                 {
-                    Debug.Log("...............");
 
                     // Attack the player
                     if (mummyType == MUMMY_TYPES.Spitter_Mummy)
                     {
                         if (spitterRef != null)
                         {
-                            Debug.Log("Spitter..");
                             spitterRef.Attack();
                         }
                     }

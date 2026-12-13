@@ -16,7 +16,7 @@ namespace AyaOmar
        
         private void Start()
         {
-            player = GameObject.FindGameObjectWithTag("Player").GetComponent<Animator>();
+            player = GameObject.FindGameObjectWithTag(Tags.Player).GetComponent<Animator>();
             currentDurAbility = nailGunStats.projectileCount;
            
 
@@ -45,12 +45,12 @@ namespace AyaOmar
             if (nailGunAttack.triggered)
             {
                 currentDurAbility--;
-                 player.SetBool("Ranged", true);
+                 player.SetBool(AnimParams.Ranged, true);
 
             }
             else
             {
-                player.SetBool("Ranged", false);
+                player.SetBool(AnimParams.Ranged, false);
                 
             }
 

@@ -43,7 +43,7 @@ namespace Youssef
         public void HandleInput()
         {
             float dashValue = dash.ReadValue<float>();
-            if (anim.GetBool("Move"))
+            if (anim.GetBool(AnimParams.Move))
             {
                 HandleDash(dashValue);
             }
@@ -60,7 +60,7 @@ namespace Youssef
         {
             isDodging = true;
             dashVFX.Play();
-            anim.SetTrigger("Dash");
+            anim.SetTrigger(AnimParams.Dash);
             Vector3 startPosition = transform.position;
             startPosition.y = 0f;
             Vector3 dashDirection =  new Vector3(dashForward.position.x, 0f, dashForward.position.z) - startPosition;

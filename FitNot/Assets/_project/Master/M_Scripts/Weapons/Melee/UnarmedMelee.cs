@@ -56,7 +56,7 @@ namespace Youssef
                 //StartAttack();
                 if (canAttack)
                 {
-                    player.SetBool("unarmed", true);
+                    player.SetBool(AnimParams.Unarmed, true);
                     SnapToAim();
                     canAttack = false;
                     StartCoroutine(ResetAttackCoolDown());
@@ -65,7 +65,7 @@ namespace Youssef
             else
             {
                 //StopAttack();
-                player.SetBool("unarmed", false);
+                player.SetBool(AnimParams.Unarmed, false);
 
             }
             StartCoroutine(ResetAttackCoolDown());
@@ -85,11 +85,11 @@ namespace Youssef
         }
         private void OnTriggerEnter(Collider other)
         {
-            if (other.gameObject.CompareTag("MeleeMummy") || other.gameObject.CompareTag("SpitterMummy") || other.gameObject.CompareTag("LootBox") && isAttacking)
+            if (other.gameObject.CompareTag(Tags.MeleeMummy) || other.gameObject.CompareTag(Tags.SpitterMummy) || other.gameObject.CompareTag(Tags.LootBox) && isAttacking)
             {
 
                 animator = other.gameObject.GetComponent<Animator>();
-                animator.SetTrigger("Hit");
+                animator.SetTrigger(AnimParams.Hit);
                 other.gameObject.GetComponent<HealthManager>().TakeDamage(meleeStats.damage);
                 GameObject clonehitVFX = Instantiate(hitEffectVFX, hitTarget.position, Quaternion.identity);
                 AudioManager.Instance.Play2DPingPongSfx("melee hit");
