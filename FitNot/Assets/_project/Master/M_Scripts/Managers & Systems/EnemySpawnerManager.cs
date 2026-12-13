@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.AI;
 using UnityEngine.InputSystem;
 using Youssef;
 
@@ -44,8 +45,7 @@ public class EnemySpawnerManager : MonoBehaviour
                 int index = Random.Range(0, enemyPrefabs.Length);
                 if (activeEnemies.Count >= maxEnemyCount) break;
 
-                Vector2 randomCircle = Random.insideUnitCircle.normalized * Random.Range(spawnerManager.minSpawnRadius,spawnerManager.maxSpawnRadius);
-                Vector3 spawnPosition = player.position + new Vector3(randomCircle.x, 0f, randomCircle.y);
+                if (!TryGetSpawnPosition(out Vector3 spawnPosition)) continue;
 
                 GameObject enemyPrefab = enemyPrefabs[index];
                 EnemyData enemyData = enemyDataArray[index];
@@ -65,6 +65,23 @@ public class EnemySpawnerManager : MonoBehaviour
         }
     }
     
+    // A random point on the ring can fall off the baked NavMesh, and an enemy there never gets an active agent, so snap to the mesh.
+    private bool TryGetSpawnPosition(out Vector3 position)
+    {
+        for (int attempt = 0; attempt < 10; attempt++)
+        {
+            Vector2 randomCircle = Random.insideUnitCircle.normalized * Random.Range(spawnerManager.minSpawnRadius, spawnerManager.maxSpawnRadius);
+            Vector3 candidate = player.position + new Vector3(randomCircle.x, 0f, randomCircle.y);
+            if (NavMesh.SamplePosition(candidate, out NavMeshHit hit, 2f, NavMesh.AllAreas))
+            {
+                position = hit.position;
+                return true;
+            }
+        }
+        position = default;
+        return false;
+    }
+
     private void Update()
     {
         // new spawns get the multiplier in SpawnEnemies; this rescales enemies already alive when it steps up every 10 days
