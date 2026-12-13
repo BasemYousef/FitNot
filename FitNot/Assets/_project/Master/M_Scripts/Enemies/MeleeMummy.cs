@@ -50,7 +50,7 @@ namespace AyaOmar
         }
         public void HideMummyColider()
         {
-            gameObject.GetComponent<BoxCollider>().enabled = false;
+            GetComponent<Collider>().enabled = false;
 
         }
         public void HideMummyHealthBar()
