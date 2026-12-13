@@ -22,6 +22,8 @@ namespace Youssef
         private CapsuleCollider body;
         private int wallLayers;
         private const float SKIN = 0.05f;
+        private const float STEP_HEIGHT = 0.3f; // curbs and kerbs lower than this do not stop the dash
+        private const float BACKOFF = 0.1f; // start the sweep behind the player so a wall it is already touching still registers
 
         private void Start()
         {
@@ -75,12 +77,13 @@ namespace Youssef
             float radius = body.radius * scale;
             float halfSpine = Mathf.Max(body.height * scale / 2f - radius, 0f);
             Vector3 center = transform.TransformPoint(body.center);
-            Vector3 bottom = center - Vector3.up * halfSpine + Vector3.up * SKIN; // lifted so the floor does not count as a hit
+            Vector3 bottom = center - Vector3.up * halfSpine + Vector3.up * STEP_HEIGHT; // lifted so the floor and low curbs do not count as a hit
             Vector3 top = center + Vector3.up * halfSpine;
+            Vector3 back = direction * BACKOFF;
 
-            if (Physics.CapsuleCast(bottom, top, radius, direction, out RaycastHit hit, distance + SKIN, wallLayers, QueryTriggerInteraction.Ignore))
+            if (Physics.CapsuleCast(bottom - back, top - back, radius, direction, out RaycastHit hit, distance + SKIN + BACKOFF, wallLayers, QueryTriggerInteraction.Ignore))
             {
-                return direction * Mathf.Max(0f, hit.distance - SKIN);
+                return direction * Mathf.Clamp(hit.distance - BACKOFF - SKIN, 0f, distance);
             }
             return dashVector;
         }
