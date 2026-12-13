@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace AyaOmar
 {
-    public class WayPoints : Singleton<WayPoints>
+    public class WayPoints : MonoBehaviour
     {
         private List<Transform> wayPoints = new List<Transform>();
         [SerializeField] private GameObject point;
@@ -13,7 +13,6 @@ namespace AyaOmar
         int numOfPoints = 10;
         private void Awake()
         {
-            base.RegisterSingleton();
             wayPointsParent = GameObject.FindGameObjectWithTag(Tags.WayPoints).transform;
         }
         private void Start()

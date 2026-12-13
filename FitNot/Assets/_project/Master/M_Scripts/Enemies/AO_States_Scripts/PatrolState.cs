@@ -13,7 +13,7 @@ namespace AyaOmar
         string PATROLLING_PARAM = "isPatrolling";
         string CHASING_PARAM = "isChasing";
 
-        List<Transform> wayPoints = new List<Transform>();
+        List<Transform> wayPoints;
         NavMeshAgent agent;
 
         private Transform player;
@@ -28,10 +28,7 @@ namespace AyaOmar
             agent.speed = enemy.walkSpeed;
             timer = 0;
             
-            foreach(Transform t in WayPoints.Instance.GetWayPoints())
-            {
-                wayPoints.Add(t);
-            }
+            wayPoints = animator.GetComponent<WayPoints>().GetWayPoints(); // each enemy patrols its own points
             if (agent.isOnNavMesh) agent.SetDestination(wayPoints[Random.Range(0, wayPoints.Count)].position);
 
             indexLayer = animator.GetLayerIndex("Injured");
