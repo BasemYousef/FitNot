@@ -62,7 +62,8 @@ namespace Youssef
         {
             // velocity (not MovePosition) so physics stops the body at walls instead of teleporting it into thin colliders
             Vector3 velocity = transform.forward * _movementInput.normalized.magnitude * _speed;
-            _rb.linearVelocity = new Vector3(velocity.x, _rb.linearVelocity.y, velocity.z);
+            // stepping onto a curb kicks the capsule upward; cap it so the player glides up instead of hopping
+            _rb.linearVelocity = new Vector3(velocity.x, Mathf.Min(_rb.linearVelocity.y, 0.8f), velocity.z);
             if (_movementInput != Vector3.zero)
             {
                 anim.SetBool(AnimParams.Move, true);
