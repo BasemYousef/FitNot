@@ -12,6 +12,12 @@ namespace AyaOmar
 
         private int currentWaypointIndex = 0;
 
+        private void Awake()
+        {
+            // moved by transform.position every frame, so physics must not push it (the player could shove it off its route)
+            if (TryGetComponent(out Rigidbody rb)) rb.isKinematic = true;
+        }
+
         private void Update()
         {
             Move();
