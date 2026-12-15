@@ -22,10 +22,13 @@ public class EnemySpawnerManager : MonoBehaviour
     private List<GameObject> activeEnemies = new List<GameObject>();
     private int currentWave = 0;
     private float previousHealthMultiplier = 1f;
+    private int enemyLayerIndex;
     #endregion
 
     private void Start()
     {
+        // enemyLayer is a bitmask, but GameObject.layer wants the index of the set bit
+        enemyLayerIndex = enemyLayer.value == 0 ? 0 : Mathf.RoundToInt(Mathf.Log(enemyLayer.value, 2));
         previousHealthMultiplier = GetHealthMultiplier();
 
         StartCoroutine(SpawnEnemies());
@@ -50,10 +53,10 @@ public class EnemySpawnerManager : MonoBehaviour
                 GameObject enemyPrefab = enemyPrefabs[index];
                 EnemyData enemyData = enemyDataArray[index];
                 GameObject spawnedEffect = Instantiate(spawnEffect, spawnPosition + Vector3.up*.5f, spawnEffect.gameObject.transform.rotation);
-                spawnedEffect.layer = enemyLayer;
+                spawnedEffect.layer = enemyLayerIndex;
                 yield return new WaitForSeconds(2f);
                 GameObject spawnedEnemy = Instantiate(enemyPrefab, spawnPosition, Quaternion.identity);
-                spawnedEnemy.layer = enemyLayer;
+                spawnedEnemy.layer = enemyLayerIndex;
                 HealthManager enemyHealthManager = spawnedEnemy.GetComponent<HealthManager>();
                 enemyHealthManager.SetMaxHealth(enemyData.maxHealth * GetHealthMultiplier()) ;
                 activeEnemies.Add(spawnedEnemy);
