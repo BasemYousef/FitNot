@@ -166,7 +166,7 @@ namespace Dreamteck.Splines
         }
 
         [System.Serializable]
-        public class TriggerEvent : UnityEvent2<SplineUser>
+        public class TriggerEvent : UnityEvent<SplineUser>
         { 
             
         }
