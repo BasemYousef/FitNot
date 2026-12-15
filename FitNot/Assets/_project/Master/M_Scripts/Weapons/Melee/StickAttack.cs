@@ -58,6 +58,7 @@ namespace AyaOmar
         private void OnEnable()
         {
             meleeAttack.Enable();
+            canAttack = true; // deactivating the stick kills its cooldown coroutine, which would leave this false
 
         }
         private void OnDisable()
@@ -105,7 +106,7 @@ namespace AyaOmar
         {
             if (other.gameObject.CompareTag(Tags.MeleeMummy) || other.gameObject.CompareTag(Tags.SpitterMummy))// && isAttacking)
             {
-                if (currentDurAbility >= 0)
+                if (currentDurAbility > 0)
                 {
                     currentDurAbility--;
 
@@ -132,7 +133,6 @@ namespace AyaOmar
             {
                 player.SetBool(AnimParams.Melee, false);
                 gameObject.SetActive(false);
-                animator.runtimeAnimatorController = GameManager.Instance.GetMeleePlayerAnimator();
                 currentDurAbility = meleeStats.durability;
             }
         }
