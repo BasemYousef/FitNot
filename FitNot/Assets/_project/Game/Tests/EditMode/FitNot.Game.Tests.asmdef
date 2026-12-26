@@ -1,0 +1,20 @@
+{
+    "name": "FitNot.Game.Tests",
+    "rootNamespace": "FitNot.Game.Tests",
+    "references": [
+        "FitNot.Game",
+        "UnityEngine.TestRunner",
+        "UnityEditor.TestRunner"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "nunit.framework.dll"
+    ],
+    "autoReferenced": false,
+    "defineConstraints": [
+        "UNITY_INCLUDE_TESTS"
+    ]
+}
